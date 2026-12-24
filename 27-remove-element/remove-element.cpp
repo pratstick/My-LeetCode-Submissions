@@ -1,17 +1,12 @@
 class Solution {
 public:
     int removeElement(vector<int>& nums, int val) {
-        int i = 0;
-        int k = nums.size() - 1;
-
-        while (i <= k) {
-            if (nums[i] == val) {
-                nums[i] = nums[k];
-                k--;  // don't increment i; re-check the swapped-in value
-            } else {
-                i++;
+        int k = 0;
+        for (int i = 0; i < nums.size(); i++) {
+            if (nums[i] != val) {
+                nums[k++] = nums[i];
             }
         }
-        return k + 1;  // or simply return i;
+        return k;
     }
 };
