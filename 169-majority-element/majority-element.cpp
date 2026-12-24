@@ -1,19 +1,16 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int ele = nums[0];
-        int sum = 0;
-        for (int num : nums) {
-            if (num == ele)
-                sum++;
-            else {
-                sum--;
-                if (sum < 0) {
-                    ele = num;
-                    sum = 1;
-                }
+        int winner = nums[0];
+        int winner_cnt = 0;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]==winner) winner_cnt++;
+            else winner_cnt--;
+            if(winner_cnt < 0){
+                winner = nums[i];
+                winner_cnt = 1;
             }
         }
-        return ele;
+        return winner;
     }
 };
